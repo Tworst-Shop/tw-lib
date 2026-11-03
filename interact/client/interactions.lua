@@ -362,11 +362,9 @@ end
 
 
 function api.removeInteractionByEntity(entity)
-    for i = #interactions, 1, -1 do
-        local interaction = interactions[i]
-
+    for id, interaction in pairs(interactions) do
         if interaction.entity == entity then
-            api.removeInteraction(i)
+            api.removeInteraction(id)
         end
     end
 end 
@@ -529,11 +527,9 @@ function api.disable(state)
 end 
 
 AddEventHandler('onClientResourceStop', function(resource)
-    for i = #interactions, 1, -1 do
-        local interaction = interactions[i]
-
+    for id, interaction in pairs(interactions) do
         if interaction.resource == resource then
-            api.removeInteraction(interaction.id)
+            api.removeInteraction(id)
         end
     end
 end)
