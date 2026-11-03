@@ -61,7 +61,7 @@ local DrawSpriteUv = DrawSpriteUv
 local string_upper = string.upper
 local utf8_codes, utf8_char = utf8.codes, utf8.char
 
-local DUI_W, DUI_H, ROW, EM = 1536, 768, 48, 32
+local DUI_W, DUI_H, ROW, EM = 1024, 2048, 48, 32
 local DUI_TXD = 'twlib_txt_' .. GetCurrentResourceName()
 local dui, slots, nslot, foreign, nforeign = nil, {}, 0, {}, 0
 
@@ -110,7 +110,7 @@ local function duiSlot(text)
         end
         local w = 0
         for _, cp in utf8_codes(text) do w += adv(cp) end
-        s = { row = row, w = w * EM / font.size, used = 0, sent = 0, at = false }
+        s = { row = row, w = math.min(w * EM / font.size, DUI_W), used = 0, sent = 0, at = false }
         slots[text] = s
     end
     local now = GetGameTimer()
@@ -193,6 +193,21 @@ local function label(opt)
     if not utf8.len(text) then text = text:gsub('[\128-\255]', '?') end
     if not prompt.uppercase then return text end
     return (string_upper(text):gsub(utf8.charpattern, UPPER))
+end
+
+function utils.warm(list)
+    local n = 0
+    for i = 1, #list do
+        local options = list[i].options
+        for j = 1, #options do
+            local text = label(options[j])
+            if isForeign(text) then
+                duiSlot(text)
+                n += 1
+                if n >= DUI_H // ROW // 2 then return end
+            end
+        end
+    end
 end
 
 function utils.drawDot(coords)

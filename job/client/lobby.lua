@@ -101,6 +101,7 @@ function LobbyEvents.RefreshLobby(lobbyData)
     if playerData then
         if not openUI and CreateCamera then CreateCamera() end
         SetNuiFocus(true, true)
+        playerData.locale = playerData.locale or Config.Locale
         NuiMessage('OPEN_MENU', playerData)
         if playerData.locale ~= Config.Locale and Locales[playerData.locale] then
             Config.Locale = playerData.locale

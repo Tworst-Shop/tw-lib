@@ -89,7 +89,7 @@ local function newTutorial()
 end
 
 function newUISettings()
-    return { uiPositions = Config.DefaultUIPositions, locale = Config.Locale, soundEffect = true }
+    return { uiPositions = Config.DefaultUIPositions, soundEffect = true }
 end
 
 function checkAndResetTimestamp(timestamp)
@@ -271,7 +271,7 @@ RegisterServerCallback(_event('server:getPlayerData'), function(source, cb)
         playerNextXp = Config.RequiredXP[data.profiledata.level or 1] or 0,
         source = src,
         dailymission = data.dailymission,
-        locale = data.uisettings.locale or Config.Locale,
+        locale = data.uisettings.locale,
         otherJob = OtherJobPrompt and OtherJobPrompt(src, data.uisettings.locale or Config.Locale) or nil,
         soundEffect = data.uisettings.soundEffect ~= false,
     })

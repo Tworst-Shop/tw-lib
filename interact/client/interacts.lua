@@ -161,6 +161,7 @@ end)
 CreateThread(function()
     while true do
         nearby = interactions.getNearbyInteractions()
+        utils.warm(nearby)
         Wait(500)
     end
 end)

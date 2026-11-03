@@ -34,6 +34,12 @@ local locale, localeRow
 for i, row in ipairs(rows) do
     if Merge.pathKey(row.path) == 'Config.Locale' then locale, localeRow = row.value, i end
 end
+local GAME_LOCALE = { [1] = 'fr', [2] = 'de', [4] = 'es', [5] = 'pt', [7] = 'ru', [9] = 'zh', [10] = 'ja', [11] = 'es', [12] = 'zh' }
+local game = not isServer and GAME_LOCALE[GetCurrentLanguage()]
+if game and type(Locales) == 'table' and type(Locales[game]) == 'table' then
+    locale = game
+    if localeRow then table.remove(rows, localeRow) localeRow = nil end
+end
 if type(locale) == 'string' and type(Config) == 'table' and locale ~= Config.Locale then
     if type(Locales) ~= 'table' or type(Locales[locale]) ~= 'table' then
         print(('^3[tw-lib]^7 %s: saved language %s has no locale file, keeping %s'):format(RES, locale, tostring(Config.Locale)))
