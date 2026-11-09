@@ -64,6 +64,7 @@ local utf8_codes, utf8_char = utf8.codes, utf8.char
 local DUI_W, DUI_H, ROW, EM = 1024, 2048, 48, 32
 local DUI_TXD = 'twlib_txt_' .. GetCurrentResourceName()
 local dui, slots, nslot, foreign, nforeign = nil, {}, 0, {}, 0
+local layouts, nlayouts = {}, 0
 
 local function wide(cp)
     return (cp >= 0x1100 and cp <= 0x115F) or (cp >= 0x2E80 and cp <= 0xA4CF) or (cp >= 0xAC00 and cp <= 0xD7A3)
@@ -138,19 +139,32 @@ local function drawGlyphs(text, x, centerY, capHeight, aspect, r, g, b, a)
     local cy = centerY + capHeight * 0.5 - font.ascent * k + h * 0.5
     local kx = k / aspect
     local vh = font.lineHeight / font.height
-    local pen = x
-
-    for _, cp in utf8_codes(text) do
-        local glyph = glyphs[utf8_char(cp)] or glyphs['?']
-        if glyph.w > 0 then
-            local u, v = glyph.x / font.width, glyph.y / font.height
-            DrawSpriteUv(TXD, textures.font, pen + (glyph.xoff + glyph.w * 0.5) * kx, cy, glyph.w * kx, h,
-                u, v, u + glyph.w / font.width, v + vh, 0.0, r, g, b, a)
+    local L = layouts[text]
+    if not L then
+        -- yerlesim metin basina bir kez: cerceveli satir 5 kez cizilir, utf8 + glyph aramasi her kare tekrar ediyordu
+        L = {}
+        local pen = 0
+        for _, cp in utf8_codes(text) do
+            local glyph = glyphs[utf8_char(cp)] or glyphs['?']
+            if glyph.w > 0 then
+                local u = glyph.x / font.width
+                local n = #L
+                L[n + 1], L[n + 2], L[n + 3], L[n + 4], L[n + 5] = pen + glyph.xoff + glyph.w * 0.5, glyph.w, u, glyph.y / font.height, u + glyph.w / font.width
+            end
+            pen += glyph.adv
         end
-        pen += glyph.adv * kx
+        L.adv = pen
+        nlayouts += 1
+        if nlayouts > 256 then layouts, nlayouts = {}, 1 end
+        layouts[text] = L
     end
 
-    return pen - x
+    local tex = textures.font
+    for i = 1, #L, 5 do
+        DrawSpriteUv(TXD, tex, x + L[i] * kx, cy, L[i + 1] * kx, h, L[i + 2], L[i + 3], L[i + 4], L[i + 3] + vh, 0.0, r, g, b, a)
+    end
+
+    return L.adv * kx
 end
 
 local function measureText(text, capHeight, aspect)
@@ -210,10 +224,10 @@ function utils.warm(list)
     end
 end
 
-function utils.drawDot(coords)
+function utils.drawDot(coords, aspect)
     local size, c = prompt.dotSize, prompt.accent
     SetDrawOrigin(coords.x, coords.y, coords.z, 0)
-    DrawSprite(TXD, textures.point, 0.0, 0.0, size / GetAspectRatio(false), size, 0.0, c[1], c[2], c[3], c[4])
+    DrawSprite(TXD, textures.point, 0.0, 0.0, size / (aspect or GetAspectRatio(false)), size, 0.0, c[1], c[2], c[3], c[4])
     ClearDrawOrigin()
 end
 

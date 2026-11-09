@@ -20,8 +20,8 @@ local function getVisibleOptions(interaction)
         local option = options[i]
         local ok = true
         if option.canInteract then
-            ok = false
-            pcall(function() ok = option.canInteract(interaction.entity, interaction.coords, option.args) end)
+            local s, r = pcall(option.canInteract, interaction.entity, interaction.coords, option.args)
+            ok = s and r
         end
         if ok then
             amount += 1
@@ -45,11 +45,13 @@ local nearby = {}
 local screenCoords, screenCount = {}, 0
 local hoverRadius = settings.Prompt.hoverRadius
 local GetAspectRatio = GetAspectRatio
+local GetGameTimer = GetGameTimer
 local math_sqrt = math.sqrt
+local VIS_MS = 150   -- noktalarin canInteract sonucu bu kadar tutulur; aktif prompt her kare tazelenir
 
 local function CreateInteractions()
-    local aspect = GetAspectRatio(false)
-    local active, activeCoords, activeAmount, activeIndex
+    local aspect, now = GetAspectRatio(false), GetGameTimer()
+    local active, activeCoords, activeIndex
     local bestDist = hoverRadius
     screenCount = 0
 
@@ -59,7 +61,12 @@ local function CreateInteractions()
         local onScreen, sx, sy = GetScreenCoordFromWorldCoord(coords.x, coords.y, coords.z)
 
         if onScreen then
-            local amount = getVisibleOptions(interaction)
+            -- her kare her secenegin canInteract'i (12+ secenekli standda) donguyu 0.18 ms'e cikariyordu (profiler 2026-11-08)
+            local amount = interaction._visAt and now < interaction._visAt and interaction._visN
+            if not amount then
+                amount = getVisibleOptions(interaction)
+                interaction._visN, interaction._visAt = amount, now + VIS_MS
+            end
 
             if amount > 0 then
                 screenCount += 1
@@ -70,7 +77,7 @@ local function CreateInteractions()
                     local dist = math_sqrt(dx * dx + dy * dy)
                     if dist < bestDist then
                         bestDist = dist
-                        active, activeCoords, activeAmount, activeIndex = interaction, coords, amount, screenCount
+                        active, activeCoords, activeIndex = interaction, coords, screenCount
                     end
                 end
             end
@@ -84,7 +91,7 @@ local function CreateInteractions()
 
     for i = 1, screenCount do
         if i ~= activeIndex then
-            utils.drawDot(screenCoords[i])
+            utils.drawDot(screenCoords[i], aspect)
         end
     end
 
@@ -97,7 +104,12 @@ local function CreateInteractions()
         return
     end
 
-    getVisibleOptions(active)
+    local activeAmount = getVisibleOptions(active)
+    active._visN, active._visAt = activeAmount, now + VIS_MS
+    if activeAmount == 0 then
+        CURRENT_OPTION = 0
+        return
+    end
 
     local key = active.id or active.entity
     if key ~= CURRENT_OPTION then
