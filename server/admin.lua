@@ -20,6 +20,8 @@ local function frameworkAdmin(src)
         local player = TwLib.Server and TwLib.Server.GetPlayer(src)
         local ok, group = pcall(function() return player and player.getGroup() end)
         return ok and ESX_GROUPS[group] == true
+    elseif framework == 'whip' then
+        return IsPlayerAceAllowed(src, 'whip.devtools')
     end
     return false
 end
@@ -198,10 +200,11 @@ local CHOICES = {
 
 local LIB_SETTINGS = {
     interaction = { options = { 'drawtext', 'ox-target', 'qb-target', 'auto' }, default = 'drawtext' },
+    promptStyle = { options = { 'native', 'card', 'world' }, default = 'native' },
     reconnect = { options = { '0', '60', '180', '300', '600' }, default = '180' },
     telemetry = { options = { 'on', 'off' }, default = 'on' },
 }
-local LIB_ORDER = { 'interaction', 'reconnect', 'telemetry' }
+local LIB_ORDER = { 'interaction', 'promptStyle', 'reconnect', 'telemetry' }
 
 local function listed(options, value)
     for _, option in ipairs(options) do

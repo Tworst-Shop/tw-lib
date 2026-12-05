@@ -99,7 +99,7 @@ TwLib.Locales.sv = {
         groups = { regionData = 'Regioner', Mission = 'Uppdrag' },
         choices = { default = 'Samma som alla jobb', drawtext = 'Promptkort (E-tangenten)', ['ox-target'] = 'ox_target', ['qb-target'] = 'qb-target',
             auto = 'Automatiskt (ox_target, qb-target, annars promptkort)',
-            ['0'] = 'Av', ['60'] = '1 minut', ['180'] = '3 minuter', ['300'] = '5 minuter', ['600'] = '10 minuter', on = 'På', off = 'Av' },
+            ['0'] = 'Av', ['60'] = '1 minut', ['180'] = '3 minuter', ['300'] = '5 minuter', ['600'] = '10 minuter', on = 'På', off = 'Av', card = 'Skärmkort', world = 'I världen', native = 'Automatiskt (på WHIP dess egna prompter, annars skärmkort)' },
         fields = {
             teleportVehicle = { label = 'Placera crew i fordonet',
                 desc = 'När passet börjar sätter sig ägaren i förarsätet och crew i passagerarsätena. Av: de går till fordonet.' },
@@ -141,6 +141,8 @@ TwLib.Locales.sv = {
                 desc = 'Hur spelare interagerar i det här jobbet. "Samma som alla jobb" följer inställningen Alla jobb.' },
             interaction = { label = 'Interaktion',
                 desc = 'Promptkort eller target för alla Tworst-jobb. Ett jobb med eget värde behåller det.' },
+            promptStyle = { label = 'Promptstil',
+                desc = 'Hur tangentprompten ser ut i varje Tworst-jobb. Automatiskt: på en WHIP-server WHIPs egna prompter, annars skärmkortet. Eller ett kort på skärmen, eller tangenter ritade i världen bredvid objektet.' },
             reconnect = { label = 'Återanslutningstid',
                 desc = 'Hur länge en spelare som tappar anslutningen under ett pågående jobb behåller sin plats i gänget. Tillbaka i tid fortsätter de där de var. Av: den som tappar anslutningen lämnar gänget direkt.' },
             telemetry = { label = 'Användningsstatistik',

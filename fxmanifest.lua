@@ -5,7 +5,7 @@ lua54 'yes'
 name 'tw-lib'
 author 'tworst-script'
 description 'Tworst shared library: framework bridges and customer settings that survive updates'
-version '1.2.4'
+version '1.2.5'
 
 tw_lib_config 'config.lua'
 

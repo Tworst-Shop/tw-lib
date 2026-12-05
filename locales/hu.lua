@@ -99,7 +99,7 @@ TwLib.Locales.hu = {
         groups = { regionData = 'Régiók', Mission = 'Küldetések' },
         choices = { default = 'Ugyanaz, mint az összes munkánál', drawtext = 'Jelzőkártya (E gomb)', ['ox-target'] = 'ox_target', ['qb-target'] = 'qb-target',
             auto = 'Automatikus (ox_target, qb-target, különben jelzőkártya)',
-            ['0'] = 'Ki', ['60'] = '1 perc', ['180'] = '3 perc', ['300'] = '5 perc', ['600'] = '10 perc', on = 'Be', off = 'Ki' },
+            ['0'] = 'Ki', ['60'] = '1 perc', ['180'] = '3 perc', ['300'] = '5 perc', ['600'] = '10 perc', on = 'Be', off = 'Ki', card = 'Képernyőkártya', world = 'A világban', native = 'Automatikus (WHIP-en a WHIP saját jelzései, különben képernyőkártya)' },
         fields = {
             teleportVehicle = { label = 'Csapat a járműbe',
                 desc = 'Műszak kezdetén a tulajdonos a vezetőülésbe, a csapat az utasülésekbe kerül. Ki: a járműhöz sétálnak.' },
@@ -141,6 +141,8 @@ TwLib.Locales.hu = {
                 desc = 'Hogyan lépnek interakcióba a játékosok ebben a munkában. Az „Ugyanaz, mint az összes munkánál” az Összes munka beállítást követi.' },
             interaction = { label = 'Interakció',
                 desc = 'Jelzőkártya vagy target minden Tworst munkához. A saját értékre állított munka megtartja azt.' },
+            promptStyle = { label = 'Jelzés stílusa',
+                desc = 'Hogyan néz ki a gombjelzés minden Tworst munkában. Automatikus: WHIP szerveren a WHIP saját jelzései, máshol a képernyőkártya. Vagy kártya a képernyőn, vagy a tárgy mellett a világban rajzolt gombok.' },
             reconnect = { label = 'Visszacsatlakozási idő',
                 desc = 'Mennyi ideig tartja meg a helyét a csapatban az a játékos, aki kiesik egy futó munkából. Ha időben visszatér, ott folytatja, ahol abbahagyta. Ki: a kieső azonnal kikerül a csapatból.' },
             telemetry = { label = 'Használati statisztika',

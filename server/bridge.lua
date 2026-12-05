@@ -240,7 +240,45 @@ local vrp2 = {
     inventory = function() return nil end,
 }
 
-local frameworks = { qb = qb, qbx = qb, esx = esx, tmc = tmc, vrp = vrp, standalone = none }
+local whip = {
+    core = function() return exports.whip_core end,
+    player = function(core, src) return core:GetPlayer(src) end,
+    identifier = function(ctx) return tostring(ctx.core:GetCharId(ctx.src)) end,
+    name = function(ctx) return ctx.core:GetPlayerFullName(ctx.src) or GetPlayerName(ctx.src) end,
+    addMoney = function(ctx, account, n, reason)
+        if not ACCOUNTS[account] then return false end
+        return ctx.core:PayPlayer(ctx.src, n, { method = account, reason = reason }) and true or false
+    end,
+    removeMoney = function(ctx, account, n, reason)
+        if not ACCOUNTS[account] then return false end
+        return ctx.core:ChargePlayer(ctx.src, n, { method = account, reason = reason }) and true or false
+    end,
+    money = function(ctx, account)
+        if account == 'cash' then return tonumber((ctx.core:GetPlayerCash(ctx.src))) or 0 end
+        if account == 'bank' then return tonumber((ctx.core:GetBalance(ctx.src))) or 0 end
+        return 0
+    end,
+    addItem = function(ctx, item, n, _, info)
+        return ctx.core:AddItem(ctx.src, item, n, info, { reason = GetInvokingResource() or 'tw-lib', noDrop = true }) and true or false
+    end,
+    removeItem = function(ctx, item, n) return ctx.core:RemoveItem(ctx.src, item, n, nil, { reason = GetInvokingResource() or 'tw-lib' }) == true end,
+    hasItem = function(ctx, item, n) return ctx.core:HasItem(ctx.src, item, n) == true end,
+    inventory = function(ctx)
+        local inv, out = ctx.core:GetInventory(ctx.src) or {}, {}
+        for _, part in ipairs({ 'player', 'accessory' }) do
+            for slot, v in pairs(inv[part] or {}) do
+                out[#out + 1] = { name = v.item, amount = v.amount, metadata = v.metadata, slot = part == 'player' and slot or nil }
+            end
+        end
+        return out
+    end,
+    job = function(ctx)
+        local j = ctx.core:GetPlayerJob(ctx.src)
+        return j and { name = j.key, label = j.name, grade = tonumber(j.roleLevel) or 0 } or nil
+    end,
+}
+
+local frameworks = { qb = qb, qbx = qb, esx = esx, tmc = tmc, vrp = vrp, whip = whip, standalone = none }
 
 local serverKeys = {
     qbx_vehiclekeys = {
@@ -558,6 +596,15 @@ local usableByInventory = {
     ['qs-inventory-pro'] = function(item, fn) exports['qs-inventory-pro']:CreateUsableItem(item, fn) end,
     ak47_qb_inventory = function(item, fn) exports['ak47_qb_inventory']:CreateUseableItem(item, fn) end,
 }
+local whipUsable = {}
+local jobBlips = {}
+local function whipUse(core, item)
+    core:RegisterUseHandler(item, function(source)
+        local fn = whipUsable[item]
+        if fn then pcall(fn, source) end
+        return false
+    end)
+end
 local usableByFramework = {
     qb = function(core, item, fn) core.Functions.CreateUseableItem(item, fn) end,
     qbx = function(core, item, fn) core.Functions.CreateUseableItem(item, fn) end,
@@ -566,7 +613,20 @@ local usableByFramework = {
         if type(core.defInventoryItem) ~= 'function' then return false end
         core.defInventoryItem(item, '', item .. '.png', fn)
     end,
+    whip = function(core, item, fn)
+        local fresh = whipUsable[item] == nil
+        whipUsable[item] = fn
+        if fresh then whipUse(core, item) end
+    end,
 }
+
+AddEventHandler('onResourceStart', function(res)
+    if res ~= 'whip_core' then return end
+    for item in pairs(whipUsable) do whipUse(exports.whip_core, item) end
+    for _, list in pairs(jobBlips) do
+        for id, opts in pairs(list) do exports.whip_core:ShowBlip('everyone', id, opts) end
+    end
+end)
 
 function Bridge.RegisterUsableItem(item, cb)
     if type(item) ~= 'string' or (type(cb) ~= 'function' and type(cb) ~= 'table') then return false end
@@ -590,6 +650,8 @@ function Bridge.RegisterBridge(kind, impl)
 end
 
 AddEventHandler('onResourceStop', function(res)
+    for id in pairs(jobBlips[res] or {}) do exports.whip_core:HideBlip(id) end
+    jobBlips[res] = nil
     for kind, c in pairs(Bridge.custom) do
         if c.owner == res then
             Bridge.custom[kind], Detect.custom[kind], Detect.cache[kind] = nil, nil, nil
@@ -597,6 +659,42 @@ AddEventHandler('onResourceStop', function(res)
     end
 end)
 
-for _, name in ipairs({ 'GetPlayer', 'GetIdentifier', 'GetName', 'AddMoney', 'RemoveMoney', 'GetPlayerMoney', 'addItem', 'removeItem', 'HasItem', 'GetInventory', 'GetPlayerJob', 'RegisterBridge', 'RegisterUsableItem' }) do
+function Bridge.CreateJobVehicle(model, coords, plate)
+    local heading = coords.w or 0.0
+    if Detect.get('framework') == 'whip' then
+        local at = vector4(coords.x, coords.y, coords.z, heading)
+        local opts = { keyInIgnition = true, idleDespawn = false, locked = false, force = true, plate = plate }
+        local id, err = exports.whip_core:SpawnTempVehicle(model, at, opts)
+        if not id and plate then
+            opts.plate = nil
+            id, err = exports.whip_core:SpawnTempVehicle(model, at, opts)
+        end
+        local v = id and exports.whip_core:GetVehicle(id)
+        if not (v and v.entity) then
+            print(('^1[tw-lib]^7 %s: job vehicle %s not spawned: %s'):format(tostring(GetInvokingResource()), tostring(model), tostring(err)))
+            return 0
+        end
+        local shown = GetVehicleNumberPlateText(v.entity)
+        return v.entity, (shown and shown ~= '') and shown or v.plate
+    end
+    local vehicle = CreateVehicle(GetHashKey(model), coords.x, coords.y, coords.z, heading, true, true)
+    if plate and vehicle ~= 0 then SetVehicleNumberPlateText(vehicle, plate) end
+    return vehicle, plate
+end
+
+function Bridge.ShowJobBlip(key, blip)
+    if Detect.get('framework') ~= 'whip' then return false end
+    local res = GetInvokingResource() or GetCurrentResourceName()
+    local c = blip.coords
+    local id = res .. ':' .. tostring(key)
+    local opts = { coords = vector3(tonumber(c.x), tonumber(c.y), tonumber(c.z)), label = tostring(blip.label), sprite = blip.sprite,
+        color = blip.color, scale = blip.scale, shortRange = true }
+    jobBlips[res] = jobBlips[res] or {}
+    jobBlips[res][id] = opts
+    exports.whip_core:ShowBlip('everyone', id, opts)
+    return true
+end
+
+for _, name in ipairs({ 'GetPlayer', 'GetIdentifier', 'GetName', 'AddMoney', 'RemoveMoney', 'GetPlayerMoney', 'addItem', 'removeItem', 'HasItem', 'GetInventory', 'GetPlayerJob', 'RegisterBridge', 'RegisterUsableItem', 'CreateJobVehicle', 'ShowJobBlip' }) do
     exports(name, Bridge[name])
 end

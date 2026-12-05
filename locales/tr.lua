@@ -99,7 +99,7 @@ TwLib.Locales.tr = {
         groups = { regionData = 'Bölgeler', Mission = 'Görevler' },
         choices = { default = 'Tüm işlerle aynı', drawtext = 'Ekran kartı (E tuşu)', ['ox-target'] = 'ox_target', ['qb-target'] = 'qb-target',
             auto = 'Otomatik (ox_target, qb-target, yoksa ekran kartı)',
-            ['0'] = 'Kapalı', ['60'] = '1 dakika', ['180'] = '3 dakika', ['300'] = '5 dakika', ['600'] = '10 dakika', on = 'Açık', off = 'Kapalı' },
+            ['0'] = 'Kapalı', ['60'] = '1 dakika', ['180'] = '3 dakika', ['300'] = '5 dakika', ['600'] = '10 dakika', on = 'Açık', off = 'Kapalı', card = 'Ekran kartı', world = 'Dünyada', native = "Otomatik (WHIP'te WHIP'in kendi prompt'u, yoksa ekran kartı)" },
         fields = {
             teleportVehicle = { label = 'Ekibi araca oturt',
                 desc = 'Vardiya başlayınca sahip sürücü koltuğuna, ekip yolcu koltuklarına geçer. Kapalı: araca yürürler.' },
@@ -141,6 +141,8 @@ TwLib.Locales.tr = {
                 desc = 'Oyuncunun bu işte nasıl etkileşime girdiği. "Tüm işlerle aynı" Tüm işler ayarını izler.' },
             interaction = { label = 'Etkileşim',
                 desc = 'Bütün Tworst işlerinde ekran kartı ya da target. Kendi değeri seçilmiş iş onu korur.' },
+            promptStyle = { label = 'Prompt görünümü',
+                desc = "Bütün Tworst işlerinde tuş prompt'unun görünümü. Otomatik: WHIP sunucusunda WHIP'in kendi prompt'ları, başka yerde ekran kartı. Ya da ekranda kart veya nesnenin yanında dünyada çizilen tuşlar." },
             reconnect = { label = 'Yeniden bağlanma süresi',
                 desc = 'Çalışan işten düşen oyuncunun ekipteki yerini ne kadar koruyacağı. Süre içinde dönerse kaldığı yerden devam eder. Kapalı: düşen hemen ekipten çıkar.' },
             telemetry = { label = 'Kullanım istatistiği',

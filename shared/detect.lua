@@ -9,6 +9,7 @@ D.lists = {
         { resource = 'es_extended', id = 'esx' },
         { resource = 'core', id = 'tmc', probe = 'tmc' },
         { resource = 'vrp', id = 'vrp' },
+        { resource = 'whip_core', id = 'whip' },
     },
     inventory = {
         { resource = 'codem-inventoryv2', id = 'codem-inventoryv2' },

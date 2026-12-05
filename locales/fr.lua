@@ -99,7 +99,7 @@ TwLib.Locales.fr = {
         groups = { regionData = "Régions", Mission = "Missions" },
         choices = { default = "Comme tous les jobs", drawtext = "Carte d'aide (touche E)", ['ox-target'] = "ox_target", ['qb-target'] = "qb-target",
             auto = "Automatique (ox_target, qb-target, sinon carte d'aide)",
-            ['0'] = "Désactivé", ['60'] = "1 minute", ['180'] = "3 minutes", ['300'] = "5 minutes", ['600'] = "10 minutes", on = 'Activé', off = 'Désactivé' },
+            ['0'] = "Désactivé", ['60'] = "1 minute", ['180'] = "3 minutes", ['300'] = "5 minutes", ['600'] = "10 minutes", on = 'Activé', off = 'Désactivé', card = "Carte à l'écran", world = 'Dans le monde', native = "Automatique (sur WHIP ses propres aides, sinon carte à l'écran)" },
         fields = {
             teleportVehicle = { label = 'Placer l’équipe dans le véhicule',
                 desc = 'Au début du service, le propriétaire prend le volant et l’équipe les places passager. Désactivé : ils marchent jusqu’au véhicule.' },
@@ -141,6 +141,8 @@ TwLib.Locales.fr = {
                 desc = "Comment les joueurs interagissent dans ce job. « Comme tous les jobs » suit le réglage Tous les jobs." },
             interaction = { label = "Interaction",
                 desc = "Carte d'aide ou target pour chaque job Tworst. Un job réglé sur sa propre valeur la garde." },
+            promptStyle = { label = "Style de l'aide",
+                desc = "Apparence de l'aide de touche dans chaque job Tworst. Automatique : sur un serveur WHIP les aides de WHIP, ailleurs la carte à l'écran. Ou une carte à l'écran, ou des touches dessinées dans le monde à côté de l'objet." },
             reconnect = { label = "Délai de reconnexion",
                 desc = "Combien de temps un joueur qui se déconnecte d'un job en cours garde sa place dans l'équipe. S'il revient à temps, il reprend là où il en était. Désactivé : une déconnexion le retire tout de suite de l'équipe." },
             telemetry = { label = 'Statistiques d\'usage',

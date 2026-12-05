@@ -99,7 +99,7 @@ TwLib.Locales.en = {
         groups = { regionData = 'Regions', Mission = 'Missions' },
         choices = { default = 'Same as all jobs', drawtext = 'Prompt card (E key)', ['ox-target'] = 'ox_target', ['qb-target'] = 'qb-target',
             auto = 'Automatic (ox_target, qb-target, else prompt card)',
-            ['0'] = 'Off', ['60'] = '1 minute', ['180'] = '3 minutes', ['300'] = '5 minutes', ['600'] = '10 minutes', on = 'On', off = 'Off' },
+            ['0'] = 'Off', ['60'] = '1 minute', ['180'] = '3 minutes', ['300'] = '5 minutes', ['600'] = '10 minutes', on = 'On', off = 'Off', card = 'Screen card', world = 'In the world', native = "Automatic (WHIP's own prompts on WHIP, else screen card)" },
         fields = {
             teleportVehicle = { label = 'Seat crew in vehicle',
                 desc = 'At shift start the owner sits in the driver seat, the crew in passenger seats. Off: they walk to the vehicle.' },
@@ -141,6 +141,8 @@ TwLib.Locales.en = {
                 desc = 'How players interact in this job. "Same as all jobs" follows the All jobs setting.' },
             interaction = { label = 'Interaction',
                 desc = 'Prompt card or target for every Tworst job. A job set to its own value keeps it.' },
+            promptStyle = { label = 'Prompt style',
+                desc = "How the key prompt looks in every Tworst job. Automatic: on a WHIP server WHIP's own prompts, elsewhere the screen card. Or a card on the screen, or keys drawn in the world next to the object." },
             reconnect = { label = 'Reconnect time',
                 desc = 'How long a player who drops from a running job keeps their place in the crew. Back in time, they carry on where they were. Off: a drop leaves the crew at once.' },
             telemetry = { label = 'Usage stats',

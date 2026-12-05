@@ -99,7 +99,7 @@ TwLib.Locales.pt = {
         groups = { regionData = 'Regiões', Mission = 'Missões' },
         choices = { default = 'Igual a todos os trabalhos', drawtext = 'Cartão de aviso (tecla E)', ['ox-target'] = 'ox_target', ['qb-target'] = 'qb-target',
             auto = 'Automático (ox_target, qb-target, senão cartão de aviso)',
-            ['0'] = 'Desligado', ['60'] = '1 minuto', ['180'] = '3 minutos', ['300'] = '5 minutos', ['600'] = '10 minutos', on = 'Ligado', off = 'Desligado' },
+            ['0'] = 'Desligado', ['60'] = '1 minuto', ['180'] = '3 minutos', ['300'] = '5 minutos', ['600'] = '10 minutos', on = 'Ligado', off = 'Desligado', card = 'Cartão na tela', world = 'No mundo', native = 'Automático (no WHIP os avisos do próprio WHIP, senão cartão na tela)' },
         fields = {
             teleportVehicle = { label = 'Sentar a equipe no veículo',
                 desc = 'No início do turno o dono vai para o banco do motorista e a equipe para os de passageiro. Desligado: eles andam até o veículo.' },
@@ -141,6 +141,8 @@ TwLib.Locales.pt = {
                 desc = 'Como os jogadores interagem neste trabalho. "Igual a todos os trabalhos" segue a configuração de Todos os trabalhos.' },
             interaction = { label = 'Interação',
                 desc = 'Cartão de aviso ou target em todos os trabalhos da Tworst. Um trabalho com valor próprio mantém o seu.' },
+            promptStyle = { label = 'Estilo do aviso',
+                desc = 'Como o aviso de tecla aparece em cada trabalho Tworst. Automático: num servidor WHIP os avisos do próprio WHIP, nos outros o cartão na tela. Ou um cartão na tela, ou teclas desenhadas no mundo ao lado do objeto.' },
             reconnect = { label = 'Tempo para reconectar',
                 desc = 'Por quanto tempo um jogador que cai de um trabalho em andamento mantém o lugar na equipe. Se voltar a tempo, continua de onde parou. Desligado: quem cai sai da equipe na hora.' },
             telemetry = { label = 'Estatísticas de uso',

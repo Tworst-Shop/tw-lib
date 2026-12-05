@@ -99,7 +99,7 @@ TwLib.Locales.es = {
         groups = { regionData = 'Regiones', Mission = 'Misiones' },
         choices = { default = 'Igual que todos los trabajos', drawtext = 'Tarjeta de aviso (tecla E)', ['ox-target'] = 'ox_target', ['qb-target'] = 'qb-target',
             auto = 'Automático (ox_target, qb-target, si no, tarjeta de aviso)',
-            ['0'] = 'Desactivado', ['60'] = '1 minuto', ['180'] = '3 minutos', ['300'] = '5 minutos', ['600'] = '10 minutos', on = 'Activado', off = 'Desactivado' },
+            ['0'] = 'Desactivado', ['60'] = '1 minuto', ['180'] = '3 minutos', ['300'] = '5 minutos', ['600'] = '10 minutos', on = 'Activado', off = 'Desactivado', card = 'Tarjeta en pantalla', world = 'En el mundo', native = 'Automático (en WHIP sus propios avisos, si no, tarjeta en pantalla)' },
         fields = {
             teleportVehicle = { label = 'Sentar al equipo en el vehículo',
                 desc = 'Al empezar el turno el dueño va al asiento del conductor y el equipo a los de pasajero. Desactivado: caminan al vehículo.' },
@@ -141,6 +141,8 @@ TwLib.Locales.es = {
                 desc = 'Cómo interactúan los jugadores en este trabajo. "Igual que todos los trabajos" sigue el ajuste de Todos los trabajos.' },
             interaction = { label = 'Interacción',
                 desc = 'Tarjeta de aviso o target para todos los trabajos de Tworst. Un trabajo con su propio valor lo mantiene.' },
+            promptStyle = { label = 'Estilo del aviso',
+                desc = 'Cómo se ve el aviso de tecla en cada trabajo de Tworst. Automático: en un servidor WHIP los avisos propios de WHIP, en otro caso la tarjeta en pantalla. O una tarjeta en pantalla, o teclas dibujadas en el mundo junto al objeto.' },
             reconnect = { label = 'Tiempo de reconexión',
                 desc = 'Cuánto tiempo conserva su puesto en el equipo un jugador que se cae de un trabajo en curso. Si vuelve a tiempo, sigue donde estaba. Desactivado: quien se cae sale del equipo al instante.' },
             telemetry = { label = 'Estadísticas de uso',

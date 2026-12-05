@@ -268,4 +268,47 @@ function utils.drawPrompt(coords, options, selection)
     ClearDrawOrigin()
 end
 
+local WORLD = { key = 0.0235, keyText = 0.0105, border = 0.0017, text = 0.0135, gap = 0.0075, row = 0.031, outline = 1.6,
+                fill = { 14, 18, 28, 245 }, shadow = 90, pop = 0.14, popMs = 140 }
+local OUTLINE = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 }, { -0.7, -0.7 }, { 0.7, -0.7 }, { -0.7, 0.7 }, { 0.7, 0.7 } }
+
+function utils.drawWorldPrompt(coords, cards, alpha, sincePop)
+    local aspect = GetAspectRatio(false)
+    local x0 = -WORLD.key / aspect * 0.5
+    local px = WORLD.outline / 1080.0
+    local f = WORLD.fill
+
+    SetDrawOrigin(coords.x, coords.y, coords.z, 0)
+
+    for i = 1, #cards do
+        local card = cards[i]
+        local key = tostring(card.key or 'E')
+        local s = (key == 'E' and sincePop < WORLD.popMs) and 1.0 + WORLD.pop * (1.0 - sincePop / WORLD.popMs) or 1.0
+        local y = (i - 1) * WORLD.row
+        local h = WORLD.key * s
+        local keyH = WORLD.keyText * s
+        local keyW = measureText(key, keyH, aspect)
+        local w = math.max(h / aspect, keyW + h * 0.6 / aspect)
+        local cx = x0 + w * 0.5
+        local inner = h - WORLD.border * 2.0
+        local innerW = w - WORLD.border * 2.0 / aspect
+
+        DrawSprite(TXD, textures.key, cx, y + px * 1.5, w + px / aspect, h + px, 0.0, 0, 0, 0, math.floor(WORLD.shadow * alpha))
+        DrawSprite(TXD, textures.key, cx, y, w, h, 0.0, 255, 255, 255, math.floor(235 * alpha))
+        DrawSprite(TXD, textures.key, cx, y, innerW, inner, 0.0, f[1], f[2], f[3], math.floor(f[4] * alpha))
+        drawGlyphs(key, cx - keyW * 0.5, y, keyH, aspect, 255, 255, 255, math.floor(255 * alpha))
+
+        local text = label({ label = card.text })
+        local tx = x0 + w + WORLD.gap / aspect
+        local oa = math.floor(200 * alpha)
+        for j = 1, #OUTLINE do
+            local o = OUTLINE[j]
+            drawGlyphs(text, tx + o[1] * px / aspect, y + o[2] * px, WORLD.text, aspect, 0, 0, 0, oa)
+        end
+        drawGlyphs(text, tx, y, WORLD.text, aspect, 255, 255, 255, math.floor(255 * alpha))
+    end
+
+    ClearDrawOrigin()
+end
+
 return utils

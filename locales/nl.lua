@@ -99,7 +99,7 @@ TwLib.Locales.nl = {
         groups = { regionData = 'Regio’s', Mission = 'Missies' },
         choices = { default = 'Zelfde als alle jobs', drawtext = 'Promptkaart (E-toets)', ['ox-target'] = 'ox_target', ['qb-target'] = 'qb-target',
             auto = 'Automatisch (ox_target, qb-target, anders promptkaart)',
-            ['0'] = 'Uit', ['60'] = '1 minuut', ['180'] = '3 minuten', ['300'] = '5 minuten', ['600'] = '10 minuten', on = 'Aan', off = 'Uit' },
+            ['0'] = 'Uit', ['60'] = '1 minuut', ['180'] = '3 minuten', ['300'] = '5 minuten', ['600'] = '10 minuten', on = 'Aan', off = 'Uit', card = 'Schermkaart', world = 'In de wereld', native = 'Automatisch (op WHIP de eigen prompts van WHIP, anders schermkaart)' },
         fields = {
             teleportVehicle = { label = 'Crew in voertuig zetten',
                 desc = 'Bij de start van de dienst zit de eigenaar achter het stuur, de crew op de passagiersstoelen. Uit: ze lopen naar het voertuig.' },
@@ -141,6 +141,8 @@ TwLib.Locales.nl = {
                 desc = 'Hoe spelers in deze job interacteren. "Zelfde als alle jobs" volgt de instelling Alle jobs.' },
             interaction = { label = 'Interactie',
                 desc = 'Promptkaart of target voor elke Tworst-job. Een job met een eigen waarde houdt die.' },
+            promptStyle = { label = 'Promptstijl',
+                desc = 'Hoe de toetsprompt eruitziet in elke Tworst-job. Automatisch: op een WHIP-server de eigen prompts van WHIP, elders de schermkaart. Of een kaart op het scherm, of toetsen in de wereld naast het object.' },
             reconnect = { label = 'Herverbindingstijd',
                 desc = 'Hoe lang een speler die uit een lopende job valt zijn plek in de crew houdt. Op tijd terug, dan gaat hij verder waar hij was. Uit: wie wegvalt, verlaat de crew meteen.' },
             telemetry = { label = 'Gebruiksstatistiek',

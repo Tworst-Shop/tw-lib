@@ -91,7 +91,7 @@ function ChangeClothes(key, value, texture)
     if key == 'shoes' then
         SetPedComponentVariation(playerPed, 6, value, texture, 2)
     end
-    if key == 'mask' then
+    if key == 'mask' and (GetPedDrawableVariation(playerPed, 1) ~= value or GetPedTextureVariation(playerPed, 1) ~= texture) then
         SetPedComponentVariation(playerPed, 1, value, texture, 2)
     end
     if key == 'chain' then
@@ -121,7 +121,11 @@ function RefreshSkin()
     local ped, outfit = PlayerPedId(), wornOutfit
     wornOutfit = nil
     if not outfit or GetEntityModel(ped) ~= outfit.model then return Config.RefreshSkin() end
-    for id, c in pairs(outfit.components) do SetPedComponentVariation(ped, id, c[1], c[2], c[3]) end
+    for id, c in pairs(outfit.components) do
+        if GetPedDrawableVariation(ped, id) ~= c[1] or GetPedTextureVariation(ped, id) ~= c[2] then
+            SetPedComponentVariation(ped, id, c[1], c[2], c[3])
+        end
+    end
     for id, p in pairs(outfit.props) do
         if p[1] < 0 then ClearPedProp(ped, id) else SetPedPropIndex(ped, id, p[1], p[2], true) end
     end
@@ -177,6 +181,23 @@ function WaitForModel(model)
     while not HasModelLoaded(model) do
         Citizen.Wait(0)
     end
+end
+
+function SpawnNearby(coords, spawn, despawn)
+    local at = vec3(coords.x, coords.y, coords.z)
+    local entity
+    CreateThread(function()
+        while true do
+            local dist = #(GetEntityCoords(PlayerPedId()) - at)
+            if not entity and dist < 100.0 then
+                entity = spawn()
+            elseif entity and dist > 120.0 then
+                despawn(entity)
+                entity = nil
+            end
+            Wait(1000)
+        end
+    end)
 end
 
 function LoadAnimation(dict)

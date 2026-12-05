@@ -180,6 +180,7 @@ local notify = {
     qbx = function(m, t, d) exports.qbx_core:Notify(m, t, d) end,
     qb = function(m, t, d) TriggerEvent('QBCore:Notify', m, t == 'info' and 'primary' or t, d) end,
     esx = function(m) TriggerEvent('esx:showNotification', m) end,
+    whip = function(m, t, d) exports.whip_core:Notify(m, t, d) end,
 }
 local notifyKinds = { err = 'error', error = 'error', success = 'success', warn = 'warning', warning = 'warning' }
 local notifyWarned = {}
@@ -261,6 +262,10 @@ end
 function Client.GetPlayerJob()
     local fw = Detect.get('framework')
     local core = clientCore(fw)
+    if fw == 'whip' then
+        local job = exports.whip_core:GetPlayerJob()
+        return job and { name = job.key, label = job.name, grade = tonumber(job.roleLevel) or 0 } or nil
+    end
     if not core then return nil end
     if fw == 'qb' or fw == 'qbx' then
         local job = (core.Functions.GetPlayerData() or {}).job
@@ -275,6 +280,10 @@ function Client.GetPlayerJob()
     return nil
 end
 
+function Client.ServerBlips()
+    return Detect.get('framework') == 'whip'
+end
+
 function Client.IsPlayerLoaded()
     local fw = Detect.get('framework')
     local core = clientCore(fw)
@@ -286,6 +295,8 @@ function Client.IsPlayerLoaded()
         return data ~= nil and data.job ~= nil
     elseif fw == 'tmc' then
         return core ~= nil and core.Functions.IsPlayerLoaded() == true
+    elseif fw == 'whip' then
+        return exports.whip_core:IsPlayerLoaded() == true
     end
     return true
 end
@@ -295,7 +306,7 @@ local function relay(families, event)
         if families[Detect.get('framework')] then TriggerEvent(event) end
     end
 end
-local QB, ESX, TMC = { qb = true, qbx = true }, { esx = true }, { tmc = true }
+local QB, ESX, TMC, WHIP = { qb = true, qbx = true }, { esx = true }, { tmc = true }, { whip = true }
 RegisterNetEvent('QBCore:Client:OnPlayerLoaded', relay(QB, 'tw-lib:client:playerLoaded'))
 RegisterNetEvent('QBCore:Client:OnJobUpdate', relay(QB, 'tw-lib:client:jobUpdated'))
 RegisterNetEvent('QBCore:Client:OnPlayerUnload', relay(QB, 'tw-lib:client:playerUnloaded'))
@@ -305,6 +316,10 @@ RegisterNetEvent('esx:onPlayerLogout', relay(ESX, 'tw-lib:client:playerUnloaded'
 RegisterNetEvent('TMC:Client:OnPlayerLoaded', relay(TMC, 'tw-lib:client:playerLoaded'))
 RegisterNetEvent('TMC:Client:OnPlayerSpawned', relay(TMC, 'tw-lib:client:playerLoaded'))
 AddStateBagChangeHandler('JobTracking', nil, relay(TMC, 'tw-lib:client:jobUpdated'))
+RegisterNetEvent('whip_core:player:loaded', relay(WHIP, 'tw-lib:client:playerLoaded'))
+RegisterNetEvent('whip_core:job:clockedOn', relay(WHIP, 'tw-lib:client:jobUpdated'))
+RegisterNetEvent('whip_core:job:clockedOff', relay(WHIP, 'tw-lib:client:jobUpdated'))
+RegisterNetEvent('whip_core:player:logout', relay(WHIP, 'tw-lib:client:playerUnloaded'))
 
 local vrpLoaded = false
 for _, name in ipairs({ 'vRP:Active', 'vRP:playerSpawn', 'vRP:NUIready' }) do
@@ -350,6 +365,6 @@ AddEventHandler('onClientResourceStop', function(res)
     end
 end)
 
-for _, name in ipairs({ 'GiveVehicleKey', 'RemoveVehicleKey', 'SetVehicleFuel', 'RefreshSkin', 'Notify', 'GetPlayerJob', 'IsPlayerLoaded', 'RegisterBridge' }) do
+for _, name in ipairs({ 'GiveVehicleKey', 'RemoveVehicleKey', 'SetVehicleFuel', 'RefreshSkin', 'Notify', 'GetPlayerJob', 'IsPlayerLoaded', 'RegisterBridge', 'ServerBlips' }) do
     exports(name, Client[name])
 end

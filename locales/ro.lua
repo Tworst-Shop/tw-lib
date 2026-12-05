@@ -99,7 +99,7 @@ TwLib.Locales.ro = {
         groups = { regionData = 'Regiuni', Mission = 'Misiuni' },
         choices = { default = 'La fel ca toate joburile', drawtext = 'Card pe ecran (tasta E)', ['ox-target'] = 'ox_target', ['qb-target'] = 'qb-target',
             auto = 'Automat (ox_target, qb-target, altfel card pe ecran)',
-            ['0'] = 'Oprit', ['60'] = '1 minut', ['180'] = '3 minute', ['300'] = '5 minute', ['600'] = '10 minute', on = 'Pornit', off = 'Oprit' },
+            ['0'] = 'Oprit', ['60'] = '1 minut', ['180'] = '3 minute', ['300'] = '5 minute', ['600'] = '10 minute', on = 'Pornit', off = 'Oprit', card = 'Card pe ecran', world = 'În lume', native = 'Automat (pe WHIP indicațiile proprii WHIP, altfel card pe ecran)' },
         fields = {
             teleportVehicle = { label = 'Echipa în vehicul',
                 desc = 'La începutul turei proprietarul stă la volan, echipa pe locurile de pasager. Oprit: merg pe jos la vehicul.' },
@@ -141,6 +141,8 @@ TwLib.Locales.ro = {
                 desc = 'Cum interacționează jucătorii în acest job. „La fel ca toate joburile” urmează setarea Toate joburile.' },
             interaction = { label = 'Interacțiune',
                 desc = 'Card pe ecran sau target pentru fiecare job Tworst. Un job setat cu propria valoare o păstrează.' },
+            promptStyle = { label = 'Stilul indicației',
+                desc = 'Cum arată indicația de tastă în fiecare job Tworst. Automat: pe un server WHIP indicațiile proprii WHIP, în rest cardul pe ecran. Sau un card pe ecran, sau taste desenate în lume lângă obiect.' },
             reconnect = { label = 'Timp de reconectare',
                 desc = 'Cât timp își păstrează locul în echipă un jucător care iese dintr-un job în desfășurare. Dacă revine la timp, continuă de unde a rămas. Oprit: cine iese părăsește echipa imediat.' },
             telemetry = { label = 'Statistici de utilizare',

@@ -151,7 +151,8 @@ function api.addLocalEntityInteraction(data)
 
     log:debug('Updating entity %s in interactions', entity)
     for index, option in pairs(data.options) do
-        if option.name and ENTITIES[entity].options[index]?.name == option.name then
+        local existing = ENTITIES[entity].options[index]
+        if option.name and existing and existing.name == option.name then
             log:debug('Option with name: ( %s ) already exists, updating', option.name)
             ENTITIES[entity].options[index] = option
         else
@@ -233,7 +234,8 @@ function api.addEntityInteraction(data)
 
     log:debug('Updating networkID %s in interactions', netId)
     for index, option in pairs(data.options) do
-        if option.name and NETWORKED_ENTITIES[netId].options[index]?.name == option.name then
+        local existing = NETWORKED_ENTITIES[netId].options[index]
+        if option.name and existing and existing.name == option.name then
             log:debug('Option with name: ( %s ) already exists, updating', option.name)
             NETWORKED_ENTITIES[netId].options[index] = option
         else
@@ -301,7 +303,8 @@ function api.addEntityBoneInteraction(data)
         log:debug('Updating %s in bone interactions', key)
 
         for index, option in pairs(data.options) do
-            if option.name and ENTITY_BONES[key].options[index]?.name == option.name then
+            local existing = ENTITY_BONES[key].options[index]
+            if option.name and existing and existing.name == option.name then
                 log:debug('Option with name: ( %s ) already exists, updating', option.name)
                 ENTITY_BONES[key].options[index] = option
             else

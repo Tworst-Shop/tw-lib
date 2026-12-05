@@ -46,8 +46,8 @@ end
 
 local function publish(res, fileOnly)
     if not fileOnly then
-        GlobalState['twlib:' .. res] = rowsFor(res, true)
-        GlobalState['twlib:manual'] = rowsFor(LIB, true)
+        GlobalState:set('twlib:' .. res, rowsFor(res, true), true)
+        GlobalState:set('twlib:manual', rowsFor(LIB, true), true)
     end
     if loaded then call('ConfigFile', 'sync', res, rowsFor(res, false)) end
 end
@@ -260,7 +260,7 @@ CreateThread(function()
         applyLibConfig()
         publish(LIB, true)
     end
-    GlobalState['twlib:manual'] = rowsFor(LIB, true)
+    GlobalState:set('twlib:manual', rowsFor(LIB, true), true)
     releaseHeld()
     restartEarly()
     resumeStoppedJobs()
@@ -311,7 +311,7 @@ RegisterCommand('twlib', function(src, args)
         publish(res, true)
         if res == LIB then
             applyLibConfig()
-            GlobalState['twlib:manual'] = rowsFor(LIB, true)
+            GlobalState:set('twlib:manual', rowsFor(LIB, true), true)
         end
         print(('[tw-lib] %s %s = %s  (restart %s to apply)'):format(res, pathArg, raw, res))
         return

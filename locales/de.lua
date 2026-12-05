@@ -99,7 +99,7 @@ TwLib.Locales.de = {
         groups = { regionData = 'Regionen', Mission = 'Missionen' },
         choices = { default = 'Wie bei allen Jobs', drawtext = 'Hinweiskarte (Taste E)', ['ox-target'] = 'ox_target', ['qb-target'] = 'qb-target',
             auto = 'Automatisch (ox_target, qb-target, sonst Hinweiskarte)',
-            ['0'] = 'Aus', ['60'] = '1 Minute', ['180'] = '3 Minuten', ['300'] = '5 Minuten', ['600'] = '10 Minuten', on = 'An', off = 'Aus' },
+            ['0'] = 'Aus', ['60'] = '1 Minute', ['180'] = '3 Minuten', ['300'] = '5 Minuten', ['600'] = '10 Minuten', on = 'An', off = 'Aus', card = 'Bildschirmkarte', world = 'In der Welt', native = 'Automatisch (auf WHIP dessen eigene Hinweise, sonst Bildschirmkarte)' },
         fields = {
             teleportVehicle = { label = 'Crew ins Fahrzeug setzen',
                 desc = 'Bei Schichtbeginn sitzt der Besitzer am Steuer, die Crew auf den Beifahrersitzen. Aus: sie gehen zum Fahrzeug.' },
@@ -141,6 +141,8 @@ TwLib.Locales.de = {
                 desc = 'Wie Spieler in diesem Job interagieren. „Wie bei allen Jobs“ folgt der Einstellung unter Alle Jobs.' },
             interaction = { label = 'Interaktion',
                 desc = 'Hinweiskarte oder Target für jeden Tworst-Job. Ein Job mit eigenem Wert behält ihn.' },
+            promptStyle = { label = 'Hinweis-Stil',
+                desc = 'Wie der Tastenhinweis in jedem Tworst-Job aussieht. Automatisch: auf einem WHIP-Server WHIPs eigene Hinweise, sonst die Bildschirmkarte. Oder eine Karte auf dem Bildschirm oder Tasten in der Welt neben dem Objekt.' },
             reconnect = { label = 'Zeit zum Wiederverbinden',
                 desc = 'Wie lange ein Spieler, der aus einem laufenden Job fliegt, seinen Platz in der Crew behält. Ist er rechtzeitig zurück, macht er dort weiter, wo er war. Aus: Wer rausfliegt, verlässt die Crew sofort.' },
             telemetry = { label = 'Nutzungsstatistik',
